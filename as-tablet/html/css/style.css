@@ -1,0 +1,1203 @@
+/* AS Tablet - iPad Pro Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.tablet-container { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.tablet-container.hidden { display: none; }
+
+/* iPad Frame */
+.ipad-frame {
+    width: 1024px;
+    height: 768px;
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    border-radius: 40px;
+    padding: 3px;
+    box-shadow: 0 0 0 10px #1a1a1a, 0 0 60px rgba(0,0,0,0.8);
+    position: relative;
+}
+
+.ipad-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+    border-radius: 37px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* PIN Setup Screen */
+.pin-setup {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    pointer-events: auto;
+}
+
+.pin-setup.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+.pin-setup-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.pin-setup-title {
+    font-size: 48px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.pin-setup-subtitle {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 50px;
+}
+
+.pin-input {
+    width: 100%;
+    padding: 20px 25px;
+    font-size: 32px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: 12px;
+    pointer-events: auto;
+    cursor: text;
+}
+
+.pin-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: normal;
+}
+
+.pin-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.pin-setup-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    background: #fff;
+    color: #667eea;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s;
+    pointer-events: auto;
+}
+
+.pin-setup-btn:hover {
+    transform: scale(1.02);
+}
+
+.pin-setup-btn:active {
+    transform: scale(0.98);
+}
+
+/* PIN Unlock Screen */
+.pin-unlock {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 60px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 150;
+    pointer-events: auto;
+}
+
+.pin-unlock.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+.pin-unlock-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.pin-unlock-time {
+    font-size: 120px;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 15px;
+    letter-spacing: -3px;
+}
+
+.pin-unlock-date {
+    font-size: 28px;
+    color: #fff;
+    opacity: 0.8;
+    margin-bottom: 80px;
+}
+
+.pin-unlock-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.pin-unlock-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s;
+    pointer-events: auto;
+}
+
+.pin-unlock-btn:hover {
+    transform: scale(1.02);
+}
+
+.pin-unlock-btn:active {
+    transform: scale(0.98);
+}
+
+/* Status Bar */
+.status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 13px;
+    z-index: 100;
+}
+
+.status-left, .status-right { display: flex; align-items: center; gap: 12px; }
+
+/* Home Screen */
+.home-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding: 50px 30px 30px;
+    gap: 30px;
+}
+
+/* Widgets */
+.widgets-column {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.widget {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(40px);
+    border-radius: 20px;
+    padding: 20px;
+    color: #fff;
+}
+
+.clock-widget .widget-time { font-size: 48px; font-weight: 300; }
+.clock-widget .widget-date { font-size: 16px; opacity: 0.8; margin-top: 8px; }
+
+.weather-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.weather-icon { font-size: 48px; }
+.weather-temp { font-size: 36px; font-weight: 300; }
+.weather-location { font-size: 14px; opacity: 0.8; }
+
+.notes-widget {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.quick-note {
+    flex: 1;
+    background: rgba(0,0,0,0.2);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: none;
+}
+
+/* Apps Section */
+.apps-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-grid-tablet {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    padding: 20px 0;
+    align-content: start;
+}
+
+.app-icon-tablet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.app-icon-tablet .app-bg {
+    width: 75px;
+    height: 75px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.app-icon-tablet:active .app-bg { transform: scale(0.9); }
+
+.app-icon-tablet span {
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Dock */
+.dock-tablet {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(40px);
+    border-radius: 24px;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0 20px 20px;
+}
+
+.dock-icon-tablet { cursor: pointer; }
+.dock-icon-tablet .app-bg { width: 70px; height: 70px; }
+
+/* App Windows */
+.app-windows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+}
+
+.app-window-tablet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-window-tablet.active { transform: translateY(0); }
+
+.window-header-tablet {
+    padding: 50px 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+    color: #fff;
+}
+
+.window-header-tablet h2 {
+    flex: 1;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.close-btn-tablet, .compose-btn-tablet, .upload-btn-tablet, .new-note-btn-tablet {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #007aff;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.window-content-tablet {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+/* Notes Content */
+.notes-content-tablet {
+    display: flex;
+    gap: 30px;
+}
+
+.notes-sidebar-tablet {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notes-editor-tablet {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.note-title-input-tablet {
+    width: 100%;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.note-content-textarea-tablet {
+    flex: 1;
+    width: 100%;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-family: inherit;
+    resize: none;
+}
+
+.save-note-btn-tablet {
+    align-self: flex-end;
+    padding: 12px 32px;
+    background: #007aff;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Browser */
+.browser-toolbar-tablet {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-btn-tablet, .refresh-btn-tablet {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.url-input-tablet {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* Settings */
+.settings-list-tablet {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-item-tablet {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.setting-item-tablet > i:first-child {
+    font-size: 24px;
+    width: 40px;
+    color: #007aff;
+}
+
+.setting-text-tablet {
+    flex: 1;
+}
+
+.setting-subtitle-tablet {
+    color: #999;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Casino App */
+.casino-content-tablet {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    padding: 20px;
+}
+
+.casino-header-tablet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.casino-header-tablet h2 {
+    font-size: 28px;
+    color: #ffd700;
+}
+
+.casino-balance-tablet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.casino-games-tablet {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 20px;
+}
+
+.casino-game-card-tablet {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.casino-game-card-tablet:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+    box-shadow: 0 12px 35px rgba(255, 215, 0, 0.3);
+}
+
+.game-icon-tablet {
+    font-size: 70px;
+    margin-bottom: 18px;
+}
+
+.casino-game-card-tablet h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #ffd700;
+}
+
+.casino-game-card-tablet p {
+    color: #aaa;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.game-bet-range-tablet {
+    font-size: 13px;
+    color: #4ade80;
+    padding: 6px 12px;
+    background: rgba(74, 222, 128, 0.1);
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.casino-game-screen-tablet {
+    padding: 25px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.casino-game-screen-tablet.hidden {
+    display: none;
+}
+
+.back-to-lobby-tablet {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.back-to-lobby-tablet:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Slots - Tablet */
+.slots-machine-tablet {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.slots-reels-tablet {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 35px 0;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    padding: 50px;
+    border-radius: 25px;
+    border: 4px solid #ffd700;
+}
+
+.slot-reel-tablet {
+    width: 130px;
+    height: 130px;
+    background: #fff;
+    border: 4px solid #333;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+}
+
+.slots-controls-tablet {
+    display: flex;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.slots-controls-tablet input {
+    flex: 1;
+    padding: 18px;
+    font-size: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 12px;
+}
+
+.spin-btn-tablet {
+    flex: 2;
+    padding: 18px 35px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+.spin-btn-tablet:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+}
+
+.slots-result-tablet {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 19px;
+    min-height: 60px;
+}
+
+/* Blackjack - Tablet */
+.blackjack-table-tablet {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.dealer-hand-tablet, .player-hand-tablet {
+    margin: 25px 0;
+    padding: 25px;
+    background: rgba(0, 100, 0, 0.3);
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.dealer-hand-tablet h3, .player-hand-tablet h3 {
+    margin-bottom: 18px;
+    color: #ffd700;
+    font-size: 20px;
+}
+
+.cards-tablet {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-height: 100px;
+}
+
+.blackjack-controls-tablet {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.blackjack-controls-tablet input {
+    flex: 1;
+    min-width: 180px;
+    padding: 15px;
+    font-size: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 10px;
+}
+
+.game-btn-tablet {
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+.game-btn-tablet:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+}
+
+.game-btn-tablet.hidden {
+    display: none;
+}
+
+.blackjack-result-tablet {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 19px;
+    min-height: 60px;
+}
+
+/* Roulette - Tablet */
+.roulette-table-tablet {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.roulette-wheel-tablet {
+    width: 250px;
+    height: 250px;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border: 6px solid #ffd700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel-number-tablet {
+    font-size: 56px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.roulette-board-tablet {
+    margin: 25px 0;
+}
+
+.bet-section-tablet {
+    margin: 25px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.bet-section-tablet h4 {
+    margin-bottom: 18px;
+    color: #ffd700;
+    font-size: 18px;
+}
+
+.number-grid-tablet {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+}
+
+.bet-btn-tablet {
+    padding: 14px 22px;
+    margin: 6px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.bet-btn-tablet:hover {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+.roulette-controls-tablet {
+    margin: 25px 0;
+}
+
+.roulette-controls-tablet input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    font-size: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 10px;
+}
+
+.current-bets-tablet {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 18px;
+    min-height: 60px;
+}
+
+.roulette-result-text-tablet {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 19px;
+    min-height: 60px;
+}
+
+/* Poker - Tablet */
+.poker-table-tablet {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.poker-hand-tablet {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 35px 0;
+    padding: 35px;
+    background: rgba(0, 100, 0, 0.3);
+    border-radius: 18px;
+    min-height: 180px;
+    flex-wrap: wrap;
+}
+
+.poker-controls-tablet {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.poker-controls-tablet input {
+    flex: 1;
+    min-width: 180px;
+    padding: 15px;
+    font-size: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 10px;
+}
+
+.poker-result-tablet {
+    margin: 25px 0;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 19px;
+    min-height: 60px;
+}
+
+.poker-paytable-tablet {
+    margin-top: 35px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.poker-paytable-tablet h4 {
+    margin-bottom: 18px;
+    color: #ffd700;
+    text-align: center;
+    font-size: 19px;
+}
+
+.poker-paytable-tablet div {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+}
+
+.poker-paytable-tablet div:last-child {
+    border-bottom: none;
+}
+
+/* Email Authentication - Tablet */
+.email-auth-tablet {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    min-height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.email-auth-tablet.hidden {
+    display: none;
+}
+
+.email-auth-container-tablet {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 50px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+.email-logo-tablet {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.email-logo-tablet i {
+    font-size: 80px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.email-logo-tablet h2 {
+    color: #1a1a1a;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.email-form-tablet {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group-tablet {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    border-radius: 15px;
+    padding: 0 20px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.input-group-tablet:focus-within {
+    border-color: #667eea;
+    background: #fff;
+}
+
+.input-group-tablet i {
+    color: #999;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.email-input-tablet {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 20px 0;
+    font-size: 18px;
+    color: #1a1a1a;
+    outline: none;
+}
+
+.email-input-tablet::placeholder {
+    color: #999;
+}
+
+.email-btn-primary-tablet {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    border: none;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.email-btn-primary-tablet:active {
+    transform: scale(0.98);
+}
+
+.email-btn-secondary-tablet {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.email-btn-secondary-tablet:active {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.email-divider-tablet {
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+    margin: 15px 0;
+    position: relative;
+}
+
+.email-divider-tablet::before,
+.email-divider-tablet::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background: #ddd;
+}
+
+.email-divider-tablet::before {
+    left: 0;
+}
+
+.email-divider-tablet::after {
+    right: 0;
+}
+
+.email-social-tablet {
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn-tablet {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #ddd;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-btn-tablet:active {
+    background: #f5f5f5;
+}
+
+.social-btn-tablet i {
+    font-size: 22px;
+}
+
+/* Email Inbox - Tablet */
+.email-inbox-tablet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.email-inbox-tablet.hidden {
+    display: none;
+}
+
+.inbox-header-tablet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inbox-header-tablet h3 {
+    color: #fff;
+    font-size: 24px;
+}
+
+.inbox-header-tablet .compose-btn-tablet {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #667eea;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.email-list-tablet {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.email-item-tablet {
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.email-item-tablet:active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.email-item-header-tablet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.email-sender-tablet {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.email-time-tablet {
+    color: #999;
+    font-size: 14px;
+}
+
+.email-subject-tablet {
+    color: #ccc;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.email-preview-tablet {
+    color: #999;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+

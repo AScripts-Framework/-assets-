@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Radio - Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+
+        .preview-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .frequencies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .freq-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+
+        .freq-card.police { border-left-color: #3B82F6; }
+        .freq-card.ems { border-left-color: #EF4444; }
+        .freq-card.mechanic { border-left-color: #F59E0B; }
+        .freq-card.taxi { border-left-color: #FBBF24; }
+        .freq-card.public { border-left-color: #10B981; }
+
+        .freq-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .freq-range {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 5px;
+        }
+
+        .freq-desc {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            background: rgba(139, 92, 246, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            font-weight: 600;
+        }
+
+        .screenshot-placeholder {
+            background: rgba(0, 0, 0, 0.3);
+            border: 3px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 80px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .screenshot-placeholder h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .installation-steps {
+            counter-reset: step-counter;
+        }
+
+        .installation-step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .installation-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #8B5CF6;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📻 AS Radio</h1>
+        <p class="subtitle">Advanced Radio Communication System with PMA Voice Integration</p>
+
+        <!-- Features Section -->
+        <div class="preview-section">
+            <h2 class="section-title">✨ Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎙️</div>
+                    <h3 class="feature-title">PMA Voice Integration</h3>
+                    <p class="feature-description">Seamless integration with PMA Voice for crystal-clear radio communication across different frequencies.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Restricted Frequencies</h3>
+                    <p class="feature-description">Job-locked frequencies for Police (100-199.9), EMS (200-299.9), Mechanics (300-399.9), and Taxi (400-499.9).</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Active Users List</h3>
+                    <p class="feature-description">See who's active on your frequency in real-time with job information displayed on the center-right panel.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎚️</div>
+                    <h3 class="feature-title">Volume Control</h3>
+                    <p class="feature-description">Adjust radio volume independently from game volume for perfect audio balance.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Quick Access Channels</h3>
+                    <p class="feature-description">One-click connection to commonly used frequencies for faster communication.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Modern UI</h3>
+                    <p class="feature-description">Beautiful, responsive interface with smooth animations and visual feedback.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frequency Ranges -->
+        <div class="preview-section">
+            <h2 class="section-title">📡 Frequency Ranges</h2>
+            <div class="frequencies">
+                <div class="freq-card police">
+                    <div class="freq-title">👮 Police & Sheriff</div>
+                    <div class="freq-range">100.0 - 199.9</div>
+                    <div class="freq-desc">Law enforcement only</div>
+                </div>
+
+                <div class="freq-card ems">
+                    <div class="freq-title">🚑 Emergency Medical Services</div>
+                    <div class="freq-range">200.0 - 299.9</div>
+                    <div class="freq-desc">EMS and ambulance crews</div>
+                </div>
+
+                <div class="freq-card mechanic">
+                    <div class="freq-title">🔧 Mechanics</div>
+                    <div class="freq-range">300.0 - 399.9</div>
+                    <div class="freq-desc">Mechanic services</div>
+                </div>
+
+                <div class="freq-card taxi">
+                    <div class="freq-title">🚕 Taxi Services</div>
+                    <div class="freq-range">400.0 - 499.9</div>
+                    <div class="freq-desc">Taxi and transportation</div>
+                </div>
+
+                <div class="freq-card public">
+                    <div class="freq-title">🌐 Public Frequencies</div>
+                    <div class="freq-range">1.0 - 99.9</div>
+                    <div class="freq-desc">Open to all players</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI Preview -->
+        <div class="preview-section">
+            <h2 class="section-title">🖥️ User Interface</h2>
+            <div class="screenshot-placeholder">
+                <h3>Radio Interface</h3>
+                <p>Modern, intuitive design with frequency display, volume control, and connection status</p>
+            </div>
+            <div class="screenshot-placeholder">
+                <h3>Active Users Panel (Center-Right)</h3>
+                <p>Real-time list of active users on your frequency with names and job titles</p>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="preview-section">
+            <h2 class="section-title">🔧 Technical Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-badge">PMA Voice</div>
+                <div class="tech-badge">AS Framework</div>
+                <div class="tech-badge">ox_lib</div>
+                <div class="tech-badge">ox_inventory</div>
+                <div class="tech-badge">HTML/CSS/JS</div>
+                <div class="tech-badge">NUI</div>
+            </div>
+        </div>
+
+        <!-- Installation -->
+        <div class="preview-section">
+            <h2 class="section-title">📦 Installation</h2>
+            <div class="installation-steps">
+                <div class="installation-step">
+                    Ensure you have <strong>PMA Voice</strong> and <strong>as-core</strong> installed
+                </div>
+                <div class="installation-step">
+                    Add <strong>as-radio</strong> to your resources folder
+                </div>
+                <div class="installation-step">
+                    Add <code>ensure as-radio</code> to your server.cfg (after pma-voice and as-core)
+                </div>
+                <div class="installation-step">
+                    Add the <strong>radio</strong> item to your ox_inventory items.lua
+                </div>
+                <div class="installation-step">
+                    Configure frequency restrictions in <code>shared/config.lua</code>
+                </div>
+                <div class="installation-step">
+                    Restart your server and enjoy!
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Radio Item Configuration</h3>
+            <div class="code-block">
+['radio'] = {
+    label = 'Radio',
+    weight = 220,
+    stack = false,
+    close = true,
+    description = 'Portable radio for communication',
+    client = {
+        export = 'as-radio.UseRadio'
+    }
+}
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Server.cfg Order</h3>
+            <div class="code-block">
+ensure pma-voice
+ensure as-core
+ensure ox_lib
+ensure ox_inventory
+ensure as-radio
+            </div>
+        </div>
+
+        <!-- Usage -->
+        <div class="preview-section">
+            <h2 class="section-title">🎮 Usage</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">⌨️</div>
+                    <h3 class="feature-title">Open Radio</h3>
+                    <p class="feature-description">Press <strong>Z</strong> to open the radio interface (must have radio item in inventory)</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔢</div>
+                    <h3 class="feature-title">Connect to Frequency</h3>
+                    <p class="feature-description">Enter a frequency between 1.0 and 999.9, or use quick access buttons</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3 class="feature-title">Talk on Radio</h3>
+                    <p class="feature-description">Use PMA Voice push-to-talk key while connected to a frequency</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>AS Radio</strong> - Part of the AS Framework</p>
+            <p>Professional radio communication for FiveM servers</p>
+        </div>
+    </div>
+</body>
+</html>

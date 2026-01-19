@@ -1,0 +1,1 @@
+-- Alias for labs.lua (crafting in labs)

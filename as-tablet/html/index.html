@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Tablet - iPad Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="tablet-container" class="tablet-container hidden">
+        <div class="ipad-frame">
+            <div class="ipad-screen">
+                <!-- PIN Setup Screen -->
+                <div class="pin-setup" id="pin-setup">
+                    <div class="pin-setup-content">
+                        <div class="pin-setup-title">Set Up Your PIN</div>
+                        <div class="pin-setup-subtitle">Create a 4-6 digit PIN to secure your device</div>
+                        <input type="password" class="pin-input" id="pin-setup-input" maxlength="6" placeholder="Enter PIN">
+                        <input type="password" class="pin-input" id="pin-setup-confirm" maxlength="6" placeholder="Confirm PIN">
+                        <button class="pin-setup-btn" id="pin-setup-btn">Create PIN</button>
+                    </div>
+                </div>
+
+                <!-- PIN Unlock Screen -->
+                <div class="pin-unlock hidden" id="pin-unlock">
+                    <div class="pin-unlock-content">
+                        <div class="pin-unlock-time">12:00</div>
+                        <div class="pin-unlock-date">Friday, January 17</div>
+                        <div class="pin-unlock-title">Enter PIN</div>
+                        <input type="password" class="pin-input" id="pin-unlock-input" maxlength="6" placeholder="PIN">
+                        <button class="pin-unlock-btn" id="pin-unlock-btn">Unlock</button>
+                    </div>
+                </div>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-left">
+                        <span class="status-time">12:00</span>
+                        <span class="status-date">Friday Jan 17</span>
+                    </div>
+                    <div class="status-right">
+                        <i class="fas fa-wifi"></i>
+                        <span class="battery-percent">100%</span>
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                </div>
+
+                <!-- Home Screen -->
+                <div class="home-screen">
+                    <!-- Widgets Column -->
+                    <div class="widgets-column">
+                        <div class="widget clock-widget">
+                            <div class="widget-time">12:00</div>
+                            <div class="widget-date">Friday, January 17</div>
+                        </div>
+                        <div class="widget weather-widget">
+                            <div class="weather-icon"><i class="fas fa-sun"></i></div>
+                            <div class="weather-temp">72°F</div>
+                            <div class="weather-location">Los Santos</div>
+                        </div>
+                        <div class="widget notes-widget">
+                            <div class="widget-header">
+                                <i class="fas fa-sticky-note"></i>
+                                <span>Quick Note</span>
+                            </div>
+                            <textarea class="quick-note" placeholder="Type a note..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Apps Grid -->
+                    <div class="apps-section">
+                        <div class="app-grid-tablet">
+                            <div class="app-icon-tablet" data-app="mail">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span>Mail</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="files">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                                    <i class="fas fa-folder"></i>
+                                </div>
+                                <span>Files</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="notes">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+                                    <i class="fas fa-sticky-note"></i>
+                                </div>
+                                <span>Notes</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="photos">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                                <span>Photos</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="maps">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                </div>
+                                <span>Maps</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="browser">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                                    <i class="fas fa-compass"></i>
+                                </div>
+                                <span>Safari</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="calendar">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <span>Calendar</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="weather">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+                                    <i class="fas fa-cloud-sun"></i>
+                                </div>
+                                <span>Weather</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="stocks">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #000000, #1a1a1a);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <span>Stocks</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="news">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <span>News</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="marketplace">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <span>Market</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="casino">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                                <span>Casino</span>
+                            </div>
+                            <div class="app-icon-tablet" data-app="settings">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #64748b, #475569);">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <span>Settings</span>
+                            </div>
+                        </div>
+
+                        <!-- Dock -->
+                        <div class="dock-tablet">
+                            <div class="dock-icon-tablet" data-app="files">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                                    <i class="fas fa-folder"></i>
+                                </div>
+                            </div>
+                            <div class="dock-icon-tablet" data-app="mail">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                            </div>
+                            <div class="dock-icon-tablet" data-app="browser">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                                    <i class="fas fa-compass"></i>
+                                </div>
+                            </div>
+                            <div class="dock-icon-tablet" data-app="notes">
+                                <div class="app-bg" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+                                    <i class="fas fa-sticky-note"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Windows -->
+                <div class="app-windows">
+                    <!-- Mail App -->
+                    <div class="app-window-tablet" id="mail-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Mail</h2>
+                            <button class="compose-btn-tablet"><i class="fas fa-pen"></i></button>
+                        </div>
+                        <div class="window-content-tablet" id="mail-content">
+                            <div class="mail-list" id="mail-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Files App -->
+                    <div class="app-window-tablet" id="files-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Files</h2>
+                            <button class="upload-btn-tablet"><i class="fas fa-upload"></i></button>
+                        </div>
+                        <div class="window-content-tablet" id="files-content">
+                            <div class="files-grid" id="files-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Notes App -->
+                    <div class="app-window-tablet" id="notes-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Notes</h2>
+                            <button class="new-note-btn-tablet"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="window-content-tablet notes-content-tablet">
+                            <div class="notes-sidebar-tablet" id="notes-list-tablet"></div>
+                            <div class="notes-editor-tablet">
+                                <input type="text" id="note-title-tablet" placeholder="Title" class="note-title-input-tablet">
+                                <textarea id="note-content-tablet" placeholder="Start typing..." class="note-content-textarea-tablet"></textarea>
+                                <button class="save-note-btn-tablet"><i class="fas fa-save"></i> Save</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Browser App -->
+                    <div class="app-window-tablet" id="browser-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <div class="browser-toolbar-tablet">
+                                <button class="nav-btn-tablet"><i class="fas fa-arrow-left"></i></button>
+                                <button class="nav-btn-tablet"><i class="fas fa-arrow-right"></i></button>
+                                <input type="text" id="url-input-tablet" placeholder="Search or enter website..." class="url-input-tablet">
+                                <button class="refresh-btn-tablet"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                        <div class="window-content-tablet browser-content-tablet">
+                            <div class="browser-viewport">Browser content here</div>
+                        </div>
+                    </div>
+
+                    <!-- Mail App -->
+                    <div class="app-window-tablet" id="mail-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Mail</h2>
+                        </div>
+                        <div class="window-content-tablet" id="mail-content-tablet">
+                            <!-- Email Login Screen -->
+                            <div class="email-auth-tablet" id="email-login-tablet">
+                                <div class="email-auth-container-tablet">
+                                    <div class="email-logo-tablet">
+                                        <i class="fas fa-envelope-open-text"></i>
+                                        <h2>Mail</h2>
+                                    </div>
+                                    <div class="email-form-tablet">
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-envelope"></i>
+                                            <input type="email" id="login-email-tablet" placeholder="Email Address" class="email-input-tablet">
+                                        </div>
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="login-password-tablet" placeholder="Password" class="email-input-tablet">
+                                        </div>
+                                        <button class="email-btn-primary-tablet" onclick="loginEmailTablet()">Sign In</button>
+                                        <button class="email-btn-secondary-tablet" onclick="showCreateAccountTablet()">Create Account</button>
+                                        <div class="email-divider-tablet">or continue with</div>
+                                        <div class="email-social-tablet">
+                                            <button class="social-btn-tablet"><i class="fab fa-google"></i> Google</button>
+                                            <button class="social-btn-tablet"><i class="fab fa-apple"></i> Apple</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Create Account Screen -->
+                            <div class="email-auth-tablet hidden" id="email-create-tablet">
+                                <div class="email-auth-container-tablet">
+                                    <div class="email-logo-tablet">
+                                        <i class="fas fa-user-plus"></i>
+                                        <h2>Create Account</h2>
+                                    </div>
+                                    <div class="email-form-tablet">
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="create-name-tablet" placeholder="Full Name" class="email-input-tablet">
+                                        </div>
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-envelope"></i>
+                                            <input type="email" id="create-email-tablet" placeholder="Email Address" class="email-input-tablet">
+                                        </div>
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="create-password-tablet" placeholder="Password" class="email-input-tablet">
+                                        </div>
+                                        <div class="input-group-tablet">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="create-confirm-tablet" placeholder="Confirm Password" class="email-input-tablet">
+                                        </div>
+                                        <button class="email-btn-primary-tablet" onclick="createEmailAccountTablet()">Create Account</button>
+                                        <button class="email-btn-secondary-tablet" onclick="showLoginScreenTablet()">Back to Sign In</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Inbox (shown after login) -->
+                            <div class="email-inbox-tablet hidden" id="email-inbox-tablet">
+                                <div class="inbox-header-tablet">
+                                    <h3>Inbox</h3>
+                                    <button class="compose-btn-tablet" onclick="composeEmailTablet()"><i class="fas fa-pen"></i></button>
+                                </div>
+                                <div class="email-list-tablet" id="email-list-tablet">
+                                    <!-- Emails will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings App -->
+                    <div class="app-window-tablet" id="settings-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Settings</h2>
+                        </div>
+                        <div class="window-content-tablet settings-content-tablet">
+                            <div class="settings-list-tablet">
+                                <div class="setting-item-tablet">
+                                    <i class="fas fa-wifi"></i>
+                                    <div class="setting-text-tablet">
+                                        <div>Wi-Fi</div>
+                                        <div class="setting-subtitle-tablet">Connected</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="setting-item-tablet">
+                                    <i class="fas fa-bluetooth"></i>
+                                    <div class="setting-text-tablet">
+                                        <div>Bluetooth</div>
+                                        <div class="setting-subtitle-tablet">Off</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="setting-item-tablet">
+                                    <i class="fas fa-bell"></i>
+                                    <div class="setting-text-tablet">
+                                        <div>Notifications</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="setting-item-tablet">
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                    <div class="setting-text-tablet">
+                                        <div>Battery</div>
+                                        <div class="setting-subtitle-tablet">100%</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Casino App -->
+                    <div class="app-window-tablet" id="casino-window">
+                        <div class="window-header-tablet">
+                            <button class="close-btn-tablet" onclick="closeTabletApp()"><i class="fas fa-times"></i></button>
+                            <h2>Los Santos Casino</h2>
+                        </div>
+                        <div class="window-content-tablet casino-content-tablet">
+                            <div class="casino-header-tablet">
+                                <h2>🎰 Welcome to LS Casino</h2>
+                                <div class="casino-balance-tablet">
+                                    <i class="fas fa-coins"></i>
+                                    <span id="casino-balance-tablet">$0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="casino-games-tablet">
+                                <div class="casino-game-card-tablet" onclick="openCasinoGameTablet('slots')">
+                                    <div class="game-icon-tablet">🎰</div>
+                                    <h3>Slot Machine</h3>
+                                    <p>Spin to win big jackpots!</p>
+                                    <div class="game-bet-range-tablet">Min: $10 | Max: $1,000</div>
+                                </div>
+                                
+                                <div class="casino-game-card-tablet" onclick="openCasinoGameTablet('blackjack')">
+                                    <div class="game-icon-tablet">🃏</div>
+                                    <h3>Blackjack</h3>
+                                    <p>Beat the dealer to 21</p>
+                                    <div class="game-bet-range-tablet">Min: $50 | Max: $5,000</div>
+                                </div>
+                                
+                                <div class="casino-game-card-tablet" onclick="openCasinoGameTablet('roulette')">
+                                    <div class="game-icon-tablet">🎡</div>
+                                    <h3>Roulette</h3>
+                                    <p>Place your bets on the wheel</p>
+                                    <div class="game-bet-range-tablet">Min: $25 | Max: $2,500</div>
+                                </div>
+                                
+                                <div class="casino-game-card-tablet" onclick="openCasinoGameTablet('poker')">
+                                    <div class="game-icon-tablet">♠️</div>
+                                    <h3>Video Poker</h3>
+                                    <p>Make the best hand to win</p>
+                                    <div class="game-bet-range-tablet">Min: $100 | Max: $10,000</div>
+                                </div>
+                            </div>
+
+                            <!-- Slots Game (same structure as laptop but with -tablet suffixes) -->
+                            <div class="casino-game-screen-tablet hidden" id="slots-game-tablet">
+                                <button class="back-to-lobby-tablet" onclick="backToLobbyTablet()">← Back to Lobby</button>
+                                <h2>🎰 Slot Machine</h2>
+                                <div class="slots-machine-tablet">
+                                    <div class="slots-reels-tablet">
+                                        <div class="slot-reel-tablet" id="reel1-tablet">🍒</div>
+                                        <div class="slot-reel-tablet" id="reel2-tablet">🍋</div>
+                                        <div class="slot-reel-tablet" id="reel3-tablet">🍊</div>
+                                    </div>
+                                    <div class="slots-controls-tablet">
+                                        <input type="number" id="slots-bet-tablet" min="10" max="1000" value="50" placeholder="Bet Amount">
+                                        <button class="spin-btn-tablet" onclick="spinSlotsTablet()">SPIN 🎰</button>
+                                    </div>
+                                    <div class="slots-result-tablet" id="slots-result-tablet"></div>
+                                </div>
+                            </div>
+
+                            <!-- Blackjack Game -->
+                            <div class="casino-game-screen-tablet hidden" id="blackjack-game-tablet">
+                                <button class="back-to-lobby-tablet" onclick="backToLobbyTablet()">← Back to Lobby</button>
+                                <h2>🃏 Blackjack</h2>
+                                <div class="blackjack-table-tablet">
+                                    <div class="dealer-hand-tablet">
+                                        <h3>Dealer: <span id="dealer-score-tablet">0</span></h3>
+                                        <div class="cards-tablet" id="dealer-cards-tablet"></div>
+                                    </div>
+                                    <div class="player-hand-tablet">
+                                        <h3>Your Hand: <span id="player-score-tablet">0</span></h3>
+                                        <div class="cards-tablet" id="player-cards-tablet"></div>
+                                    </div>
+                                    <div class="blackjack-controls-tablet">
+                                        <input type="number" id="blackjack-bet-tablet" min="50" max="5000" value="100" placeholder="Bet Amount">
+                                        <button class="game-btn-tablet" onclick="dealBlackjackTablet()" id="deal-btn-tablet">Deal</button>
+                                        <button class="game-btn-tablet hidden" onclick="hitBlackjackTablet()" id="hit-btn-tablet">Hit</button>
+                                        <button class="game-btn-tablet hidden" onclick="standBlackjackTablet()" id="stand-btn-tablet">Stand</button>
+                                    </div>
+                                    <div class="blackjack-result-tablet" id="blackjack-result-tablet"></div>
+                                </div>
+                            </div>
+
+                            <!-- Roulette Game -->
+                            <div class="casino-game-screen-tablet hidden" id="roulette-game-tablet">
+                                <button class="back-to-lobby-tablet" onclick="backToLobbyTablet()">← Back to Lobby</button>
+                                <h2>🎡 Roulette</h2>
+                                <div class="roulette-table-tablet">
+                                    <div class="roulette-wheel-tablet">
+                                        <div class="wheel-number-tablet" id="roulette-result-tablet">0</div>
+                                    </div>
+                                    <div class="roulette-board-tablet">
+                                        <div class="bet-section-tablet">
+                                            <h4>Numbers (35:1)</h4>
+                                            <div class="number-grid-tablet" id="number-bets-tablet"></div>
+                                        </div>
+                                        <div class="bet-section-tablet">
+                                            <h4>Outside Bets</h4>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('red')">Red (1:1)</button>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('black')">Black (1:1)</button>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('even')">Even (1:1)</button>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('odd')">Odd (1:1)</button>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('low')">1-18 (1:1)</button>
+                                            <button class="bet-btn-tablet" onclick="placeBetTablet('high')">19-36 (1:1)</button>
+                                        </div>
+                                    </div>
+                                    <div class="roulette-controls-tablet">
+                                        <input type="number" id="roulette-bet-tablet" min="25" max="2500" value="50" placeholder="Bet Amount">
+                                        <button class="game-btn-tablet" onclick="spinRouletteTablet()">Spin Wheel 🎡</button>
+                                        <div class="current-bets-tablet" id="current-bets-tablet">No bets placed</div>
+                                    </div>
+                                    <div class="roulette-result-text-tablet" id="roulette-result-text-tablet"></div>
+                                </div>
+                            </div>
+
+                            <!-- Poker Game -->
+                            <div class="casino-game-screen-tablet hidden" id="poker-game-tablet">
+                                <button class="back-to-lobby-tablet" onclick="backToLobbyTablet()">← Back to Lobby</button>
+                                <h2>♠️ Video Poker</h2>
+                                <div class="poker-table-tablet">
+                                    <div class="poker-hand-tablet" id="poker-hand-tablet"></div>
+                                    <div class="poker-controls-tablet">
+                                        <input type="number" id="poker-bet-tablet" min="100" max="10000" value="200" placeholder="Bet Amount">
+                                        <button class="game-btn-tablet" onclick="dealPokerTablet()">Deal Cards</button>
+                                        <button class="game-btn-tablet hidden" onclick="drawPokerTablet()" id="draw-btn-tablet">Draw</button>
+                                    </div>
+                                    <div class="poker-result-tablet" id="poker-result-tablet"></div>
+                                    <div class="poker-paytable-tablet">
+                                        <h4>Paytable</h4>
+                                        <div>Royal Flush: 250x</div>
+                                        <div>Straight Flush: 50x</div>
+                                        <div>Four of a Kind: 25x</div>
+                                        <div>Full House: 9x</div>
+                                        <div>Flush: 6x</div>
+                                        <div>Straight: 4x</div>
+                                        <div>Three of a Kind: 3x</div>
+                                        <div>Two Pair: 2x</div>
+                                        <div>Pair (Jacks+): 1x</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+

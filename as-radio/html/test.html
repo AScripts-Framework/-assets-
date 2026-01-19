@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Radio - Test UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: #1a1a1a;">
+    <!-- Radio Interface -->
+    <div id="radioContainer" class="radio-container" style="display: block;">
+        <div class="radio-header">
+            <h2>📻 Radio</h2>
+            <button class="close-btn" id="closeRadio">✕</button>
+        </div>
+
+        <div class="radio-body">
+            <!-- Frequency Display -->
+            <div class="frequency-display">
+                <div class="frequency-label">FREQUENCY</div>
+                <div class="frequency-value" id="frequencyDisplay">101.5</div>
+                <div class="frequency-unit">MHz</div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="status-indicator online" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span id="statusText">ONLINE</span>
+            </div>
+
+            <!-- Frequency Input -->
+            <div class="input-group">
+                <input type="number" id="frequencyInput" placeholder="Enter frequency (1.0 - 999.9)" 
+                       step="0.1" min="1.0" max="999.9" value="101.5">
+                <button class="btn-connect" id="connectBtn">CONNECT</button>
+            </div>
+
+            <!-- Quick Channels -->
+            <div class="quick-channels">
+                <div class="quick-channel-label">Quick Access</div>
+                <div class="quick-channel-buttons">
+                    <button class="quick-btn" data-freq="100.0">100.0 - Police</button>
+                    <button class="quick-btn" data-freq="200.0">200.0 - EMS</button>
+                    <button class="quick-btn" data-freq="50.0">50.0 - Public</button>
+                </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-control">
+                <label for="volumeSlider">
+                    <i class="fas fa-volume-up"></i> Volume: <span id="volumeValue">50</span>%
+                </label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+
+            <!-- Disconnect Button -->
+            <button class="btn-disconnect" id="disconnectBtn" style="display: block;">
+                <i class="fas fa-power-off"></i> DISCONNECT
+            </button>
+        </div>
+    </div>
+
+    <!-- Active Users List -->
+    <div id="activeUsers" class="active-users" style="display: block;">
+        <div class="active-users-header">
+            <i class="fas fa-users"></i> Active on Radio
+        </div>
+        <div class="active-users-list" id="usersList">
+            <div class="user-item">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-job">Police Officer</div>
+                </div>
+            </div>
+            <div class="user-item">
+                <div class="user-avatar">JS</div>
+                <div class="user-info">
+                    <div class="user-name">Jane Smith</div>
+                    <div class="user-job">Sheriff Deputy</div>
+                </div>
+            </div>
+            <div class="user-item">
+                <div class="user-avatar">MB</div>
+                <div class="user-info">
+                    <div class="user-name">Mike Brown</div>
+                    <div class="user-job">Police Sergeant</div>
+                </div>
+            </div>
+            <div class="user-item">
+                <div class="user-avatar">SJ</div>
+                <div class="user-info">
+                    <div class="user-name">Sarah Johnson</div>
+                    <div class="user-job">Police Captain</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // Test interactivity
+        document.getElementById('volumeSlider').addEventListener('input', function(e) {
+            document.getElementById('volumeValue').textContent = e.target.value;
+        });
+
+        document.getElementById('connectBtn').addEventListener('click', function() {
+            const freq = parseFloat(document.getElementById('frequencyInput').value);
+            if (freq >= 1.0 && freq <= 999.9) {
+                document.getElementById('frequencyDisplay').textContent = freq.toFixed(1);
+                document.getElementById('statusIndicator').classList.add('online');
+                document.getElementById('disconnectBtn').style.display = 'block';
+                document.getElementById('activeUsers').style.display = 'block';
+            }
+        });
+
+        document.getElementById('disconnectBtn').addEventListener('click', function() {
+            document.getElementById('frequencyDisplay').textContent = '0.0';
+            document.getElementById('statusIndicator').classList.remove('online');
+            this.style.display = 'none';
+            document.getElementById('activeUsers').style.display = 'none';
+        });
+
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const freq = parseFloat(this.getAttribute('data-freq'));
+                document.getElementById('frequencyInput').value = freq;
+                document.getElementById('connectBtn').click();
+            });
+        });
+
+        document.getElementById('closeRadio').addEventListener('click', function() {
+            alert('In-game, this would close the radio UI');
+        });
+    </script>
+</body>
+</html>

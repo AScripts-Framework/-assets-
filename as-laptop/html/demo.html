@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Laptop (Demo)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Demo mode */
+        .laptop-container { opacity: 1 !important; pointer-events: auto !important; }
+        .laptop-container.hidden { opacity: 1 !important; pointer-events: auto !important; }
+    </style>
+</head>
+<body>
+    <!-- Laptop Container -->
+    <div id="laptop-container" class="laptop-container">
+        <!-- MacBook Frame -->
+        <div class="macbook-frame">
+            <!-- Screen Bezel -->
+            <div class="screen-bezel">
+                <!-- Camera -->
+                <div class="camera"></div>
+                
+                <!-- Screen -->
+                <div class="screen">
+                    <!-- PIN Setup Screen -->
+                    <div class="pin-setup" id="pin-setup">
+                        <div class="pin-setup-content">
+                            <div class="pin-setup-title">Set Up Your PIN</div>
+                            <div class="pin-setup-subtitle">Create a 4-6 digit PIN to secure your laptop</div>
+                            <input type="password" class="pin-input" id="pin-setup-input" maxlength="6" placeholder="Enter PIN">
+                            <input type="password" class="pin-input" id="pin-setup-confirm" maxlength="6" placeholder="Confirm PIN">
+                            <button class="pin-setup-btn" id="pin-setup-btn">Create PIN</button>
+                        </div>
+                    </div>
+
+                    <!-- PIN Unlock Screen -->
+                    <div class="pin-unlock hidden" id="pin-unlock">
+                        <div class="pin-unlock-content">
+                            <div class="pin-unlock-time">12:00</div>
+                            <div class="pin-unlock-date">Friday, January 17</div>
+                            <div class="pin-unlock-title">Enter PIN to Unlock</div>
+                            <input type="password" class="pin-input" id="pin-unlock-input" maxlength="6" placeholder="PIN">
+                            <button class="pin-unlock-btn" id="pin-unlock-btn">Unlock</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Menu Bar (macOS style) -->
+                    <div class="menu-bar">
+                        <div class="menu-left">
+                            <div class="apple-logo">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <span class="menu-item active">Laptop</span>
+                            <span class="menu-item">File</span>
+                            <span class="menu-item">Edit</span>
+                            <span class="menu-item">View</span>
+                        </div>
+                        <div class="menu-right">
+                            <div class="menu-icon"><i class="fas fa-wifi"></i></div>
+                            <div class="menu-icon"><i class="fas fa-battery-three-quarters"></i></div>
+                            <div class="menu-icon time-display">12:00</div>
+                            <div class="menu-icon search-icon"><i class="fas fa-search"></i></div>
+                            <div class="menu-icon minimize-btn"><i class="fas fa-window-minimize"></i></div>
+                            <div class="menu-icon close-btn"><i class="fas fa-times"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Area -->
+                    <div class="desktop">
+                        <!-- Dock (macOS style) -->
+                        <div class="dock">
+                            <div class="dock-item" data-app="browser">
+                                <i class="fas fa-globe"></i>
+                                <span class="dock-label">Browser</span>
+                            </div>
+                            <div class="dock-item" data-app="blackmarket">
+                                <i class="fas fa-user-secret"></i>
+                                <span class="dock-label">Market</span>
+                            </div>
+                            <div class="dock-item" data-app="email">
+                                <i class="fas fa-envelope"></i>
+                                <span class="dock-label">Email</span>
+                            </div>
+                            <div class="dock-item" data-app="notes">
+                                <i class="fas fa-sticky-note"></i>
+                                <span class="dock-label">Notes</span>
+                            </div>
+                            <div class="dock-item" data-app="calculator">
+                                <i class="fas fa-calculator"></i>
+                                <span class="dock-label">Calculator</span>
+                            </div>
+                            <div class="dock-item" data-app="casino">
+                                <i class="fas fa-dice"></i>
+                                <span class="dock-label">Casino</span>
+                            </div>
+                            <div class="dock-item" data-app="settings">
+                                <i class="fas fa-cog"></i>
+                                <span class="dock-label">Settings</span>
+                            </div>
+                        </div>
+
+                        <!-- App Windows Container -->
+                        <div class="apps-container">
+                            <!-- Browser App -->
+                            <div class="app-window" id="browser-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Browser</div>
+                                </div>
+                                <div class="window-content">
+                                    <div class="browser-toolbar">
+                                        <div class="browser-nav">
+                                            <button class="nav-btn"><i class="fas fa-arrow-left"></i></button>
+                                            <button class="nav-btn"><i class="fas fa-arrow-right"></i></button>
+                                            <button class="nav-btn"><i class="fas fa-redo"></i></button>
+                                        </div>
+                                        <div class="browser-url">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="text" id="url-input" placeholder="Search or enter website..." value="lossantos.com">
+                                        </div>
+                                    </div>
+                                    <div class="browser-content">
+                                        <div class="website-homepage">
+                                            <h1>Los Santos Web</h1>
+                                            <div class="search-box">
+                                                <input type="text" id="search-input" placeholder="Search the web...">
+                                                <button id="search-btn"><i class="fas fa-search"></i></button>
+                                            </div>
+                                            <div class="quick-links">
+                                                <div class="quick-link" data-url="news.com">
+                                                    <i class="fas fa-newspaper"></i>
+                                                    <span>News</span>
+                                                </div>
+                                                <div class="quick-link" data-url="jobs.com">
+                                                    <i class="fas fa-briefcase"></i>
+                                                    <span>Jobs</span>
+                                                </div>
+                                                <div class="quick-link" data-url="market.com">
+                                                    <i class="fas fa-shopping-cart"></i>
+                                                    <span>Market</span>
+                                                </div>
+                                                <div class="quick-link" data-url="social.com">
+                                                    <i class="fas fa-users"></i>
+                                                    <span>Social</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Blackmarket App -->
+                            <div class="app-window" id="blackmarket-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Dark Market</div>
+                                </div>
+                                <div class="window-content">
+                                    <div class="blackmarket-header">
+                                        <h2>Underground Market</h2>
+                                        <div class="market-balance">
+                                            <i class="fas fa-wallet"></i>
+                                            <span id="player-cash">$0</span>
+                                        </div>
+                                    </div>
+                                    <div class="market-filters">
+                                        <button class="filter-btn active" data-category="all">All</button>
+                                        <button class="filter-btn" data-category="tools">Tools</button>
+                                        <button class="filter-btn" data-category="electronics">Electronics</button>
+                                        <button class="filter-btn" data-category="ammunition">Ammunition</button>
+                                        <button class="filter-btn" data-category="protection">Protection</button>
+                                    </div>
+                                    <div class="market-grid" id="market-items">
+                                        <!-- Items will be dynamically loaded -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email App -->
+                            <div class="app-window" id="email-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Email</div>
+                                </div>
+                                <div class="window-content email-content">
+                                    <div class="email-sidebar">
+                                        <button class="compose-btn"><i class="fas fa-pen"></i> Compose</button>
+                                        <div class="email-folders">
+                                            <div class="folder-item active"><i class="fas fa-inbox"></i> Inbox <span class="count">2</span></div>
+                                            <div class="folder-item"><i class="fas fa-paper-plane"></i> Sent</div>
+                                            <div class="folder-item"><i class="fas fa-star"></i> Starred</div>
+                                            <div class="folder-item"><i class="fas fa-trash"></i> Trash</div>
+                                        </div>
+                                    </div>
+                                    <div class="email-list">
+                                        <div class="email-list-header">
+                                            <h3>Inbox</h3>
+                                            <button class="refresh-btn"><i class="fas fa-sync"></i></button>
+                                        </div>
+                                        <div id="email-items">
+                                            <!-- Emails will be dynamically loaded -->
+                                        </div>
+                                    </div>
+                                    <div class="email-view">
+                                        <div class="no-email-selected">
+                                            <i class="fas fa-envelope-open"></i>
+                                            <p>Select an email to read</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notes App -->
+                            <div class="app-window" id="notes-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Notes</div>
+                                </div>
+                                <div class="window-content notes-content">
+                                    <div class="notes-sidebar">
+                                        <button class="new-note-btn"><i class="fas fa-plus"></i> New Note</button>
+                                        <div id="notes-list">
+                                            <!-- Notes will be dynamically loaded -->
+                                        </div>
+                                    </div>
+                                    <div class="notes-editor">
+                                        <input type="text" id="note-title" placeholder="Title" class="note-title-input">
+                                        <textarea id="note-content" placeholder="Start typing..." class="note-content-textarea"></textarea>
+                                        <button class="save-note-btn"><i class="fas fa-save"></i> Save</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calculator App -->
+                            <div class="app-window calculator-window" id="calculator-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                    </div>
+                                    <div class="window-title">Calculator</div>
+                                </div>
+                                <div class="window-content">
+                                    <div class="calculator">
+                                        <div class="calc-display">
+                                            <div class="calc-result" id="calc-display">0</div>
+                                        </div>
+                                        <div class="calc-buttons">
+                                            <button class="calc-btn clear">C</button>
+                                            <button class="calc-btn">±</button>
+                                            <button class="calc-btn">%</button>
+                                            <button class="calc-btn operator">÷</button>
+                                            <button class="calc-btn">7</button>
+                                            <button class="calc-btn">8</button>
+                                            <button class="calc-btn">9</button>
+                                            <button class="calc-btn operator">×</button>
+                                            <button class="calc-btn">4</button>
+                                            <button class="calc-btn">5</button>
+                                            <button class="calc-btn">6</button>
+                                            <button class="calc-btn operator">-</button>
+                                            <button class="calc-btn">1</button>
+                                            <button class="calc-btn">2</button>
+                                            <button class="calc-btn">3</button>
+                                            <button class="calc-btn operator">+</button>
+                                            <button class="calc-btn zero">0</button>
+                                            <button class="calc-btn">.</button>
+                                            <button class="calc-btn operator equals">=</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Casino App -->
+                            <div class="app-window" id="casino-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Los Santos Casino</div>
+                                </div>
+                                <div class="window-content casino-content">
+                                    <div class="casino-header">
+                                        <h2>🎰 Welcome to LS Casino</h2>
+                                        <div class="casino-balance">
+                                            <i class="fas fa-coins"></i>
+                                            <span id="casino-balance">$0</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="casino-games">
+                                        <div class="casino-game-card" onclick="openCasinoGame('slots')">
+                                            <div class="game-icon">🎰</div>
+                                            <h3>Slot Machine</h3>
+                                            <p>Spin to win big jackpots!</p>
+                                            <div class="game-bet-range">Min: $10 | Max: $1,000</div>
+                                        </div>
+                                        
+                                        <div class="casino-game-card" onclick="openCasinoGame('blackjack')">
+                                            <div class="game-icon">🃏</div>
+                                            <h3>Blackjack</h3>
+                                            <p>Beat the dealer to 21</p>
+                                            <div class="game-bet-range">Min: $50 | Max: $5,000</div>
+                                        </div>
+                                        
+                                        <div class="casino-game-card" onclick="openCasinoGame('roulette')">
+                                            <div class="game-icon">🎡</div>
+                                            <h3>Roulette</h3>
+                                            <p>Place your bets on the wheel</p>
+                                            <div class="game-bet-range">Min: $25 | Max: $2,500</div>
+                                        </div>
+                                        
+                                        <div class="casino-game-card" onclick="openCasinoGame('poker')">
+                                            <div class="game-icon">♠️</div>
+                                            <h3>Video Poker</h3>
+                                            <p>Make the best hand to win</p>
+                                            <div class="game-bet-range">Min: $100 | Max: $10,000</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Slots Game -->
+                                    <div class="casino-game-screen hidden" id="slots-game">
+                                        <button class="back-to-lobby" onclick="backToLobby()">← Back to Lobby</button>
+                                        <h2>🎰 Slot Machine</h2>
+                                        <div class="slots-machine">
+                                            <div class="slots-reels">
+                                                <div class="slot-reel" id="reel1">🍒</div>
+                                                <div class="slot-reel" id="reel2">🍋</div>
+                                                <div class="slot-reel" id="reel3">🍊</div>
+                                            </div>
+                                            <div class="slots-controls">
+                                                <input type="number" id="slots-bet" min="10" max="1000" value="50" placeholder="Bet Amount">
+                                                <button class="spin-btn" onclick="spinSlots()">SPIN 🎰</button>
+                                            </div>
+                                            <div class="slots-result" id="slots-result"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Blackjack Game -->
+                                    <div class="casino-game-screen hidden" id="blackjack-game">
+                                        <button class="back-to-lobby" onclick="backToLobby()">← Back to Lobby</button>
+                                        <h2>🃏 Blackjack</h2>
+                                        <div class="blackjack-table">
+                                            <div class="dealer-hand">
+                                                <h3>Dealer: <span id="dealer-score">0</span></h3>
+                                                <div class="cards" id="dealer-cards"></div>
+                                            </div>
+                                            <div class="player-hand">
+                                                <h3>Your Hand: <span id="player-score">0</span></h3>
+                                                <div class="cards" id="player-cards"></div>
+                                            </div>
+                                            <div class="blackjack-controls">
+                                                <input type="number" id="blackjack-bet" min="50" max="5000" value="100" placeholder="Bet Amount">
+                                                <button class="game-btn" onclick="dealBlackjack()" id="deal-btn">Deal</button>
+                                                <button class="game-btn hidden" onclick="hitBlackjack()" id="hit-btn">Hit</button>
+                                                <button class="game-btn hidden" onclick="standBlackjack()" id="stand-btn">Stand</button>
+                                            </div>
+                                            <div class="blackjack-result" id="blackjack-result"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Roulette Game -->
+                                    <div class="casino-game-screen hidden" id="roulette-game">
+                                        <button class="back-to-lobby" onclick="backToLobby()">← Back to Lobby</button>
+                                        <h2>🎡 Roulette</h2>
+                                        <div class="roulette-table">
+                                            <div class="roulette-wheel">
+                                                <div class="wheel-number" id="roulette-result">0</div>
+                                            </div>
+                                            <div class="roulette-board">
+                                                <div class="bet-section">
+                                                    <h4>Numbers (35:1)</h4>
+                                                    <div class="number-grid" id="number-bets"></div>
+                                                </div>
+                                                <div class="bet-section">
+                                                    <h4>Outside Bets</h4>
+                                                    <button class="bet-btn" onclick="placeBet('red')">Red (1:1)</button>
+                                                    <button class="bet-btn" onclick="placeBet('black')">Black (1:1)</button>
+                                                    <button class="bet-btn" onclick="placeBet('even')">Even (1:1)</button>
+                                                    <button class="bet-btn" onclick="placeBet('odd')">Odd (1:1)</button>
+                                                    <button class="bet-btn" onclick="placeBet('low')">1-18 (1:1)</button>
+                                                    <button class="bet-btn" onclick="placeBet('high')">19-36 (1:1)</button>
+                                                </div>
+                                            </div>
+                                            <div class="roulette-controls">
+                                                <input type="number" id="roulette-bet" min="25" max="2500" value="50" placeholder="Bet Amount">
+                                                <button class="game-btn" onclick="spinRoulette()">Spin Wheel 🎡</button>
+                                                <div class="current-bets" id="current-bets">No bets placed</div>
+                                            </div>
+                                            <div class="roulette-result-text" id="roulette-result-text"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Poker Game -->
+                                    <div class="casino-game-screen hidden" id="poker-game">
+                                        <button class="back-to-lobby" onclick="backToLobby()">← Back to Lobby</button>
+                                        <h2>♠️ Video Poker</h2>
+                                        <div class="poker-table">
+                                            <div class="poker-hand" id="poker-hand"></div>
+                                            <div class="poker-controls">
+                                                <input type="number" id="poker-bet" min="100" max="10000" value="200" placeholder="Bet Amount">
+                                                <button class="game-btn" onclick="dealPoker()">Deal Cards</button>
+                                                <button class="game-btn hidden" onclick="drawPoker()" id="draw-btn">Draw</button>
+                                            </div>
+                                            <div class="poker-result" id="poker-result"></div>
+                                            <div class="poker-paytable">
+                                                <h4>Paytable</h4>
+                                                <div>Royal Flush: 250x</div>
+                                                <div>Straight Flush: 50x</div>
+                                                <div>Four of a Kind: 25x</div>
+                                                <div>Full House: 9x</div>
+                                                <div>Flush: 6x</div>
+                                                <div>Straight: 4x</div>
+                                                <div>Three of a Kind: 3x</div>
+                                                <div>Two Pair: 2x</div>
+                                                <div>Pair (Jacks+): 1x</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mail App -->
+                            <div class="app-window" id="mail-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Mail</div>
+                                </div>
+                                <div class="window-content" id="mail-content-laptop">
+                                    <!-- Email Login Screen -->
+                                    <div class="email-auth-laptop" id="email-login-laptop">
+                                        <div class="email-auth-container-laptop">
+                                            <div class="email-logo-laptop">
+                                                <i class="fas fa-envelope-open-text"></i>
+                                                <h2>Mail</h2>
+                                                <p>Sign in to access your email</p>
+                                            </div>
+                                            <div class="email-form-laptop">
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-envelope"></i>
+                                                    <input type="email" id="login-email-laptop" placeholder="Email Address" class="email-input-laptop">
+                                                </div>
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-lock"></i>
+                                                    <input type="password" id="login-password-laptop" placeholder="Password" class="email-input-laptop">
+                                                </div>
+                                                <div class="remember-me-laptop">
+                                                    <input type="checkbox" id="remember-me-laptop">
+                                                    <label for="remember-me-laptop">Remember me</label>
+                                                </div>
+                                                <button class="email-btn-primary-laptop" onclick="loginEmailLaptop()">Sign In</button>
+                                                <button class="email-btn-secondary-laptop" onclick="showCreateAccountLaptop()">Create Account</button>
+                                                <div class="email-divider-laptop">or continue with</div>
+                                                <div class="email-social-laptop">
+                                                    <button class="social-btn-laptop"><i class="fab fa-google"></i> Google</button>
+                                                    <button class="social-btn-laptop"><i class="fab fa-apple"></i> Apple</button>
+                                                    <button class="social-btn-laptop"><i class="fab fa-microsoft"></i> Microsoft</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Email Create Account Screen -->
+                                    <div class="email-auth-laptop hidden" id="email-create-laptop">
+                                        <div class="email-auth-container-laptop">
+                                            <div class="email-logo-laptop">
+                                                <i class="fas fa-user-plus"></i>
+                                                <h2>Create Account</h2>
+                                                <p>Join us today and get started</p>
+                                            </div>
+                                            <div class="email-form-laptop">
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-user"></i>
+                                                    <input type="text" id="create-name-laptop" placeholder="Full Name" class="email-input-laptop">
+                                                </div>
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-envelope"></i>
+                                                    <input type="email" id="create-email-laptop" placeholder="Email Address" class="email-input-laptop">
+                                                </div>
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-lock"></i>
+                                                    <input type="password" id="create-password-laptop" placeholder="Password" class="email-input-laptop">
+                                                </div>
+                                                <div class="input-group-laptop">
+                                                    <i class="fas fa-lock"></i>
+                                                    <input type="password" id="create-confirm-laptop" placeholder="Confirm Password" class="email-input-laptop">
+                                                </div>
+                                                <div class="terms-laptop">
+                                                    <input type="checkbox" id="terms-laptop">
+                                                    <label for="terms-laptop">I agree to the Terms of Service and Privacy Policy</label>
+                                                </div>
+                                                <button class="email-btn-primary-laptop" onclick="createEmailAccountLaptop()">Create Account</button>
+                                                <button class="email-btn-secondary-laptop" onclick="showLoginScreenLaptop()">Back to Sign In</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Email Inbox (shown after login) -->
+                                    <div class="email-inbox-laptop hidden" id="email-inbox-laptop">
+                                        <div class="inbox-sidebar-laptop">
+                                            <button class="compose-email-btn-laptop" onclick="composeEmailLaptop()">
+                                                <i class="fas fa-pen"></i> Compose
+                                            </button>
+                                            <div class="email-folders-laptop">
+                                                <div class="folder-item-laptop active" data-folder="inbox">
+                                                    <i class="fas fa-inbox"></i> Inbox <span class="unread-count-laptop">3</span>
+                                                </div>
+                                                <div class="folder-item-laptop" data-folder="sent">
+                                                    <i class="fas fa-paper-plane"></i> Sent
+                                                </div>
+                                                <div class="folder-item-laptop" data-folder="drafts">
+                                                    <i class="fas fa-file-alt"></i> Drafts
+                                                </div>
+                                                <div class="folder-item-laptop" data-folder="trash">
+                                                    <i class="fas fa-trash"></i> Trash
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="inbox-main-laptop">
+                                            <div class="inbox-toolbar-laptop">
+                                                <h3>Inbox</h3>
+                                                <div class="inbox-actions-laptop">
+                                                    <button><i class="fas fa-sync"></i></button>
+                                                    <button><i class="fas fa-cog"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="email-list-laptop" id="email-list-laptop">
+                                                <!-- Emails will be loaded here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Settings App -->
+                            <div class="app-window" id="settings-app">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span class="control-btn close" data-action="close"></span>
+                                        <span class="control-btn minimize" data-action="minimize"></span>
+                                        <span class="control-btn maximize" data-action="maximize"></span>
+                                    </div>
+                                    <div class="window-title">Settings</div>
+                                </div>
+                                <div class="window-content settings-content">
+                                    <div class="settings-sidebar">
+                                        <div class="settings-item active" data-section="general"><i class="fas fa-sliders-h"></i> General</div>
+                                        <div class="settings-item" data-section="appearance"><i class="fas fa-palette"></i> Appearance</div>
+                                        <div class="settings-item" data-section="notifications"><i class="fas fa-bell"></i> Notifications</div>
+                                        <div class="settings-item" data-section="privacy"><i class="fas fa-shield-alt"></i> Privacy</div>
+                                    </div>
+                                    <div class="settings-panel">
+                                        <h2>General Settings</h2>
+                                        <div class="setting-group">
+                                            <label class="setting-label">
+                                                <span>Enable Animations</span>
+                                                <input type="checkbox" class="setting-checkbox" checked>
+                                            </label>
+                                            <label class="setting-label">
+                                                <span>Auto-save Notes</span>
+                                                <input type="checkbox" class="setting-checkbox" checked>
+                                            </label>
+                                            <label class="setting-label">
+                                                <span>Show Notifications</span>
+                                                <input type="checkbox" class="setting-checkbox" checked>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="notifications-container" id="notifications">
+                            <!-- Notifications will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Keyboard Base -->
+            <div class="keyboard-base">
+                <div class="trackpad"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

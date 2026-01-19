@@ -1,0 +1,2 @@
+-- Alias for labs.lua (crafting happens in labs)
+-- This file can be used for future portable crafting stations if needed

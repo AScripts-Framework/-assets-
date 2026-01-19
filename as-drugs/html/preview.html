@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Drugs Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 48px;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .preview-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #8B5CF6;
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .preview-card h2 {
+            color: #8B5CF6;
+            margin-bottom: 20px;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .preview-card h2 i {
+            font-size: 32px;
+        }
+
+        .preview-card p {
+            color: #D1D5DB;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            color: #fff;
+            padding: 12px;
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid #8B5CF6;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .feature-list li i {
+            color: #8B5CF6;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .drug-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .drug-item {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid #8B5CF6;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .drug-item h4 {
+            color: #8B5CF6;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .drug-item p {
+            color: #9CA3AF;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .lab-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .lab-item {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid #8B5CF6;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lab-item i {
+            font-size: 32px;
+            color: #8B5CF6;
+        }
+
+        .lab-info h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .lab-info p {
+            color: #9CA3AF;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #8B5CF6;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+            border: 1px solid #8B5CF6;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 36px;
+            color: #8B5CF6;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #9CA3AF;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #8B5CF6;
+            border-radius: 8px;
+            padding: 16px;
+            color: #A78BFA;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💊 AS-Drugs Preview</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-cannabis"></i>
+                <h3>6</h3>
+                <p>Drug Types</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-flask"></i>
+                <h3>3</h3>
+                <p>Drug Labs (IPLs)</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-secret"></i>
+                <h3>2</h3>
+                <p>NPC Dealers</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>4</h3>
+                <p>Selling Zones</p>
+            </div>
+        </div>
+
+        <div class="preview-grid">
+            <!-- Drug Types -->
+            <div class="preview-card">
+                <h2><i class="fas fa-pills"></i> Drug System</h2>
+                <p>Complete drug economy with selling, crafting, and visual effects.</p>
+                <div class="drug-grid">
+                    <div class="drug-item">
+                        <h4><i class="fas fa-cannabis"></i> Weed</h4>
+                        <p>$50-100 | 85% sell chance</p>
+                    </div>
+                    <div class="drug-item">
+                        <h4><i class="fas fa-prescription-bottle"></i> Cocaine</h4>
+                        <p>$150-250 | 75% sell chance</p>
+                    </div>
+                    <div class="drug-item">
+                        <h4><i class="fas fa-flask"></i> Meth</h4>
+                        <p>$200-300 | 70% sell chance</p>
+                    </div>
+                    <div class="drug-item">
+                        <h4><i class="fas fa-tablets"></i> LSD</h4>
+                        <p>$75-150 | 80% sell chance</p>
+                    </div>
+                </div>
+                <div class="code-block">
+                    /selldrugs - Start selling to NPCs<br>
+                    Walk up to peds and press E<br>
+                    Press X to stop selling
+                </div>
+            </div>
+
+            <!-- Drug Labs -->
+            <div class="preview-card">
+                <h2><i class="fas fa-industry"></i> Drug Labs</h2>
+                <p>Three IPL-loaded labs for processing and crafting drugs.</p>
+                <div class="lab-grid">
+                    <div class="lab-item">
+                        <i class="fas fa-leaf"></i>
+                        <div class="lab-info">
+                            <h4>Weed Farm <span class="badge">IPL</span></h4>
+                            <p>Grow and package weed products</p>
+                        </div>
+                    </div>
+                    <div class="lab-item">
+                        <i class="fas fa-vial"></i>
+                        <div class="lab-info">
+                            <h4>Cocaine Lab <span class="badge">IPL</span></h4>
+                            <p>Process coca leaves into cocaine</p>
+                        </div>
+                    </div>
+                    <div class="lab-item">
+                        <i class="fas fa-flask"></i>
+                        <div class="lab-info">
+                            <h4>Meth Lab <span class="badge">IPL</span></h4>
+                            <p>Cook methamphetamine with minigames</p>
+                        </div>
+                    </div>
+                </div>
+                <ul class="feature-list" style="margin-top: 20px;">
+                    <li><i class="fas fa-check"></i> Crafting stations with recipes</li>
+                    <li><i class="fas fa-check"></i> Lab storage stashes (ox_inventory)</li>
+                    <li><i class="fas fa-check"></i> Skillcheck/thermite minigames</li>
+                </ul>
+            </div>
+
+            <!-- NPC Dealers -->
+            <div class="preview-card">
+                <h2><i class="fas fa-user-secret"></i> NPC Dealers</h2>
+                <p>Buy raw materials from strategically placed dealers.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-map-marker-alt"></i> Street Dealer - Sells seeds & papers</li>
+                    <li><i class="fas fa-flask"></i> Chemical Supplier - Sells chemicals & leaves</li>
+                    <li><i class="fas fa-shopping-cart"></i> Buy materials to craft drugs</li>
+                    <li><i class="fas fa-eye-slash"></i> Hidden locations (no blips)</li>
+                    <li><i class="fas fa-handshake"></i> as-target integration</li>
+                </ul>
+                <div class="code-block">
+                    Materials:<br>
+                    - Weed Seeds ($25)<br>
+                    - Coca Leaves ($50)<br>
+                    - Pseudoephedrine ($75)<br>
+                    - Chemicals ($100)
+                </div>
+            </div>
+
+            <!-- Drug Effects -->
+            <div class="preview-card">
+                <h2><i class="fas fa-eye"></i> Visual Effects</h2>
+                <p>Realistic drug effects when consumed by players.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-walking"></i> Custom walk styles (drunk, stumbling)</li>
+                    <li><i class="fas fa-desktop"></i> Screen effects (DrugsMichael, ChopVision)</li>
+                    <li><i class="fas fa-running"></i> Speed boosts (cocaine)</li>
+                    <li><i class="fas fa-heart"></i> Health regeneration (meth)</li>
+                    <li><i class="fas fa-ghost"></i> Hallucinations (LSD - random peds spawn)</li>
+                    <li><i class="fas fa-shield-alt"></i> Temporary armor boosts</li>
+                    <li><i class="fas fa-clock"></i> Timed effects (60-120 seconds)</li>
+                </ul>
+            </div>
+
+            <!-- Selling System -->
+            <div class="preview-card">
+                <h2><i class="fas fa-money-bill-wave"></i> Street Selling</h2>
+                <p>Dynamic selling system with zones and police alerts.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-map"></i> 4 Selling Zones (Grove Street, Mirror Park, Vespucci, Sandy)</li>
+                    <li><i class="fas fa-percentage"></i> Zone price multipliers (0.8x - 1.2x)</li>
+                    <li><i class="fas fa-dice"></i> Success chance per drug type</li>
+                    <li><i class="fas fa-user-ninja"></i> Approach any NPC to sell</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> Random police alerts</li>
+                    <li><i class="fas fa-ban"></i> Rejection chance (peds call cops)</li>
+                </ul>
+                <div class="code-block">
+                    Grove Street: 1.0x price<br>
+                    Mirror Park: 1.2x price<br>
+                    Vespucci Beach: 0.9x price<br>
+                    Sandy Shores: 0.8x price
+                </div>
+            </div>
+
+            <!-- Police Integration -->
+            <div class="preview-card">
+                <h2><i class="fas fa-police"></i> Police System</h2>
+                <p>Dynamic police alerts and raid mechanics.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-bell"></i> Automatic alerts on drug activity</li>
+                    <li><i class="fas fa-map-pin"></i> Blip on map showing approximate location</li>
+                    <li><i class="fas fa-crosshairs"></i> 300m radius alert zone</li>
+                    <li><i class="fas fa-clock"></i> 60 second blip duration</li>
+                    <li><i class="fas fa-percentage"></i> Configurable alert chances per drug</li>
+                    <li><i class="fas fa-user-shield"></i> Notifications for police/sheriff jobs</li>
+                </ul>
+            </div>
+
+            <!-- Integration Features -->
+            <div class="preview-card full-width">
+                <h2><i class="fas fa-puzzle-piece"></i> Framework Integration</h2>
+                <div class="preview-grid" style="margin-bottom: 0;">
+                    <div>
+                        <h3 style="color: #8B5CF6; margin-bottom: 12px;">✅ ox_inventory</h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-pills"></i> All drug items configured</li>
+                            <li><i class="fas fa-box"></i> Lab storage stashes</li>
+                            <li><i class="fas fa-leaf"></i> Raw material items</li>
+                            <li><i class="fas fa-cube"></i> Brick items (bulk)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #8B5CF6; margin-bottom: 12px;">✅ AS Framework</h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-dollar-sign"></i> Money system integration</li>
+                            <li><i class="fas fa-user"></i> Player data management</li>
+                            <li><i class="fas fa-bell"></i> Notification system</li>
+                            <li><i class="fas fa-tasks"></i> Progress bars/circles</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #8B5CF6; margin-bottom: 12px;">✅ as-target</h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-crosshairs"></i> Dealer interactions</li>
+                            <li><i class="fas fa-flask"></i> Lab crafting stations</li>
+                            <li><i class="fas fa-warehouse"></i> Storage access</li>
+                            <li><i class="fas fa-hand-pointer"></i> Zone interactions</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #8B5CF6; margin-bottom: 12px;">✅ Minigames (Optional)</h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-gamepad"></i> ox_lib skillchecks</li>
+                            <li><i class="fas fa-fire"></i> ps-ui thermite (meth)</li>
+                            <li><i class="fas fa-cog"></i> Configurable difficulty</li>
+                            <li><i class="fas fa-toggle-on"></i> Can be disabled</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 30px; background: rgba(139, 92, 246, 0.1); border: 2px solid #8B5CF6; border-radius: 16px;">
+            <h2 style="color: #fff; margin-bottom: 16px;">💊 Complete Drug Economy</h2>
+            <p style="color: #D1D5DB; font-size: 18px; margin-bottom: 20px;">
+                Full drug system with IPL labs, NPC dealers, street selling, and realistic effects
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <div style="color: #8B5CF6; font-weight: 700;"><i class="fas fa-check-circle"></i> IPL Drug Labs</div>
+                <div style="color: #8B5CF6; font-weight: 700;"><i class="fas fa-check-circle"></i> Crafting System</div>
+                <div style="color: #8B5CF6; font-weight: 700;"><i class="fas fa-check-circle"></i> Visual Effects</div>
+                <div style="color: #8B5CF6; font-weight: 700;"><i class="fas fa-check-circle"></i> Police Alerts</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

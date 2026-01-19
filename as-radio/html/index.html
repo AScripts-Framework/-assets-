@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Radio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Radio Device (Bottom Right) -->
+    <div id="radioContainer" class="radio-device" style="display: none;">
+        <!-- Radio Body -->
+        <div class="radio-case">
+            <!-- Top Section: Brand & LED -->
+            <div class="radio-top">
+                <div class="radio-brand">AS RADIO</div>
+                <div class="led-indicator" id="ledIndicator"></div>
+            </div>
+
+            <!-- Screen Display -->
+            <div class="radio-screen">
+                <div class="screen-content">
+                    <div class="frequency-display" id="frequencyDisplay">---.-</div>
+                    <div class="frequency-label">MHz</div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="radio-controls">
+                <div class="control-row">
+                    <button class="radio-btn decrease" id="decreaseBtn">-</button>
+                    <button class="radio-btn power" id="powerBtn">
+                        <i class="fas fa-power-off"></i>
+                    </button>
+                    <button class="radio-btn increase" id="increaseBtn">+</button>
+                </div>
+            </div>
+
+            <!-- Number Pad -->
+            <div class="radio-numpad">
+                <button class="num-btn" data-num="1">1</button>
+                <button class="num-btn" data-num="2">2</button>
+                <button class="num-btn" data-num="3">3</button>
+                <button class="num-btn" data-num="4">4</button>
+                <button class="num-btn" data-num="5">5</button>
+                <button class="num-btn" data-num="6">6</button>
+                <button class="num-btn" data-num="7">7</button>
+                <button class="num-btn" data-num="8">8</button>
+                <button class="num-btn" data-num="9">9</button>
+                <button class="num-btn clear" data-num="C">C</button>
+                <button class="num-btn" data-num="0">0</button>
+                <button class="num-btn enter" data-num="E">✓</button>
+            </div>
+
+            <!-- Volume Slider -->
+            <div class="volume-section">
+                <div class="volume-label">VOL</div>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50">
+                <div class="volume-value" id="volumeValue">50</div>
+            </div>
+
+            <!-- Speaker Grille -->
+            <div class="speaker-grille">
+                <div class="grille-line"></div>
+                <div class="grille-line"></div>
+                <div class="grille-line"></div>
+                <div class="grille-line"></div>
+                <div class="grille-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Users List (Smaller, Bottom Right) -->
+    <div id="activeUsers" class="active-users" style="display: none;">
+        <div class="active-users-header">Active Users</div>
+        <div class="active-users-list" id="usersList">
+            <div class="no-users">No users</div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>

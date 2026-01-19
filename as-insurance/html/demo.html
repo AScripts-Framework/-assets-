@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Insurance - Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Demo mode - show container by default */
+        .insurance-container { display: flex !important; }
+        .insurance-container.hidden { display: flex !important; }
+        
+        /* Demo panel */
+        .demo-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            z-index: 10000;
+            min-width: 250px;
+        }
+        
+        .demo-panel h3 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            color: #4CAF50;
+        }
+        
+        .demo-panel button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: #4CAF50;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .demo-panel button:hover {
+            background: #45a049;
+        }
+        
+        .demo-panel .info {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Control Panel -->
+    <div class="demo-panel">
+        <h3><i class="fas fa-code"></i> Demo Mode</h3>
+        <div class="info">
+            <strong>Mock Player Money:</strong><br>
+            <span id="demo-money">$25,000</span>
+        </div>
+        <button onclick="addMockInsurance()">
+            <i class="fas fa-plus"></i> Add Mock Insurance
+        </button>
+        <button onclick="clearAllInsurances()">
+            <i class="fas fa-trash"></i> Clear All
+        </button>
+        <button onclick="resetDemo()">
+            <i class="fas fa-redo"></i> Reset Demo
+        </button>
+        <div class="info" style="margin-top: 15px;">
+            <i class="fas fa-info-circle"></i> This is a browser demo. In-game functionality requires FiveM server.
+        </div>
+    </div>
+
+    <!-- Insurance UI -->
+    <div class="insurance-container" id="insurance-container">
+        <div class="insurance-window">
+            <!-- Header -->
+            <div class="insurance-header">
+                <div class="header-left">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Los Santos Insurance Co.</span>
+                </div>
+                <button class="close-btn" onclick="closeInsurance()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="insurance-content">
+                <!-- My Insurances Tab -->
+                <div class="tab-section active" id="my-insurances">
+                    <h2>My Active Insurances</h2>
+                    <div class="insurances-list" id="insurances-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Purchase Tab -->
+                <div class="tab-section" id="purchase-insurance">
+                    <h2>Purchase Vehicle Insurance</h2>
+                    <div class="plans-grid">
+                        <!-- Basic Plan -->
+                        <div class="plan-card" data-plan="basic">
+                            <div class="plan-badge">Basic</div>
+                            <div class="plan-price">$5,000</div>
+                            <div class="plan-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>50% Coverage</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$1,000 Deductible</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>30 Days Coverage</span>
+                                </div>
+                            </div>
+                            <button class="purchase-btn" onclick="purchaseInsurance('basic')">
+                                Purchase Basic
+                            </button>
+                        </div>
+
+                        <!-- Standard Plan -->
+                        <div class="plan-card featured" data-plan="standard">
+                            <div class="plan-badge">Standard</div>
+                            <div class="plan-price">$10,000</div>
+                            <div class="plan-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>75% Coverage</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$500 Deductible</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>30 Days Coverage</span>
+                                </div>
+                            </div>
+                            <button class="purchase-btn" onclick="purchaseInsurance('standard')">
+                                Purchase Standard
+                            </button>
+                        </div>
+
+                        <!-- Premium Plan -->
+                        <div class="plan-card" data-plan="premium">
+                            <div class="plan-badge premium">Premium</div>
+                            <div class="plan-price">$20,000</div>
+                            <div class="plan-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>100% Coverage</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>No Deductible</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>30 Days Coverage</span>
+                                </div>
+                            </div>
+                            <button class="purchase-btn" onclick="purchaseInsurance('premium')">
+                                Purchase Premium
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('my-insurances')">
+                    <i class="fas fa-list"></i> My Insurances
+                </button>
+                <button class="tab-btn" onclick="switchTab('purchase-insurance')">
+                    <i class="fas fa-shopping-cart"></i> Purchase
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo Mode Variables
+        let demoMoney = 25000;
+        let demoInsurances = [];
+        let isDemoMode = true;
+
+        // Mock insurance plans
+        const plans = {
+            basic: { price: 5000, coverage: 50, deductible: 1000 },
+            standard: { price: 10000, coverage: 75, deductible: 500 },
+            premium: { price: 20000, coverage: 100, deductible: 0 }
+        };
+
+        // Initialize demo
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDemoData();
+            renderInsurances();
+        });
+
+        function loadDemoData() {
+            const saved = localStorage.getItem('demo_insurances');
+            if (saved) {
+                demoInsurances = JSON.parse(saved);
+            }
+            const savedMoney = localStorage.getItem('demo_money');
+            if (savedMoney) {
+                demoMoney = parseInt(savedMoney);
+                updateMoneyDisplay();
+            }
+        }
+
+        function saveDemoData() {
+            localStorage.setItem('demo_insurances', JSON.stringify(demoInsurances));
+            localStorage.setItem('demo_money', demoMoney.toString());
+        }
+
+        function updateMoneyDisplay() {
+            document.getElementById('demo-money').textContent = '$' + demoMoney.toLocaleString();
+        }
+
+        function closeInsurance() {
+            // In demo mode, just hide
+            document.getElementById('insurance-container').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('insurance-container').classList.remove('hidden');
+            }, 500);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function renderInsurances() {
+            const list = document.getElementById('insurances-list');
+            list.innerHTML = '';
+            
+            if (demoInsurances.length === 0) {
+                list.innerHTML = '<div class="no-insurance"><i class="fas fa-shield-alt"></i><br><br>No active insurances found<br><small>Purchase insurance to protect your vehicle</small></div>';
+                return;
+            }
+            
+            demoInsurances.forEach((insurance, index) => {
+                const expiryDate = new Date(insurance.expiry_date);
+                const daysLeft = Math.ceil((expiryDate - Date.now()) / (1000 * 60 * 60 * 24));
+                
+                const item = document.createElement('div');
+                item.className = 'insurance-item';
+                item.innerHTML = `
+                    <div class="insurance-info">
+                        <div class="insurance-plate">${insurance.plate}</div>
+                        <div class="insurance-plan">${formatPlan(insurance.plan)} Plan</div>
+                        <div class="insurance-expiry">
+                            <i class="fas fa-calendar"></i> Expires in ${daysLeft} days | 
+                            <i class="fas fa-file-contract"></i> Claims: ${insurance.claims_made}
+                        </div>
+                    </div>
+                    <div class="insurance-actions">
+                        <button class="claim-btn" onclick="fileClaim(${index})">
+                            <i class="fas fa-hand-holding-usd"></i> File Claim
+                        </button>
+                        <button class="cancel-btn" onclick="cancelInsurance(${index})">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function formatPlan(plan) {
+            return plan.charAt(0).toUpperCase() + plan.slice(1);
+        }
+
+        function purchaseInsurance(plan) {
+            const planData = plans[plan];
+            
+            if (demoMoney < planData.price) {
+                alert('Insufficient funds! You need $' + planData.price.toLocaleString());
+                return;
+            }
+
+            // Generate random plate
+            const plate = 'ABC' + Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+
+            // Check if plate already has insurance
+            if (demoInsurances.some(i => i.plate === plate && i.active)) {
+                alert('A vehicle with this plate already has active insurance');
+                return;
+            }
+
+            // Deduct money
+            demoMoney -= planData.price;
+            updateMoneyDisplay();
+
+            // Create insurance
+            const insurance = {
+                id: Date.now(),
+                plate: plate,
+                plan: plan,
+                purchase_date: Date.now(),
+                expiry_date: Date.now() + (30 * 24 * 60 * 60 * 1000),
+                claims_made: 0,
+                last_claim: 0,
+                active: true
+            };
+
+            demoInsurances.push(insurance);
+            saveDemoData();
+            renderInsurances();
+
+            alert('Insurance purchased successfully for ' + plate + '!\\nCost: $' + planData.price.toLocaleString());
+            switchTab('my-insurances');
+        }
+
+        function fileClaim(index) {
+            const insurance = demoInsurances[index];
+            const planData = plans[insurance.plan];
+
+            // Calculate payout
+            const baseValue = 50000; // Mock vehicle value
+            const payout = Math.floor((baseValue * planData.coverage / 100) - planData.deductible);
+
+            // Check daily limit
+            if (insurance.claims_made >= 3) {
+                alert('Maximum claims per day reached (3)');
+                return;
+            }
+
+            // Process claim
+            demoMoney += payout;
+            insurance.claims_made += 1;
+            insurance.last_claim = Date.now();
+
+            updateMoneyDisplay();
+            saveDemoData();
+            renderInsurances();
+
+            alert('Claim approved!\\nPayout: $' + payout.toLocaleString());
+        }
+
+        function cancelInsurance(index) {
+            if (confirm('Are you sure you want to cancel this insurance?\\nNo refund will be given.')) {
+                demoInsurances.splice(index, 1);
+                saveDemoData();
+                renderInsurances();
+                alert('Insurance cancelled');
+            }
+        }
+
+        function addMockInsurance() {
+            const plans = ['basic', 'standard', 'premium'];
+            const randomPlan = plans[Math.floor(Math.random() * plans.length)];
+            const plate = 'DEMO' + Math.floor(Math.random() * 100);
+
+            const insurance = {
+                id: Date.now(),
+                plate: plate,
+                plan: randomPlan,
+                purchase_date: Date.now(),
+                expiry_date: Date.now() + (30 * 24 * 60 * 60 * 1000),
+                claims_made: Math.floor(Math.random() * 3),
+                last_claim: Date.now() - (Math.random() * 3600000),
+                active: true
+            };
+
+            demoInsurances.push(insurance);
+            saveDemoData();
+            renderInsurances();
+        }
+
+        function clearAllInsurances() {
+            if (confirm('Clear all insurances?')) {
+                demoInsurances = [];
+                saveDemoData();
+                renderInsurances();
+            }
+        }
+
+        function resetDemo() {
+            if (confirm('Reset demo to default state?')) {
+                demoInsurances = [];
+                demoMoney = 25000;
+                localStorage.removeItem('demo_insurances');
+                localStorage.removeItem('demo_money');
+                updateMoneyDisplay();
+                renderInsurances();
+            }
+        }
+
+        // ESC to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeInsurance();
+            }
+        });
+    </script>
+</body>
+</html>
